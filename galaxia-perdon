@@ -1,0 +1,45 @@
+<script>
+const palabrasPerdon = [
+    "perdón","lo siento","disculpa","me arrepiento","perdóname",
+    "lo siento mucho","disculpa amor","lo siento de corazón"
+];
+
+const cantidad = window.innerWidth < 768 ? 1200 : 3000;
+const body = document.body;
+const sol = document.querySelector('.sol');
+
+function crearEstrellas(cantidad) {
+    const ancho = window.innerWidth;
+    const alto = window.innerHeight;
+    const solRect = sol.getBoundingClientRect();
+    const fragmento = document.createDocumentFragment();
+
+    for (let i = 0; i < cantidad; i++) {
+        const estrella = document.createElement('div');
+        estrella.className = 'estrella-palabra';
+        estrella.textContent = palabrasPerdon[Math.floor(Math.random() * palabrasPerdon.length)];
+
+        let x, y;
+        do {
+            x = Math.random() * ancho;
+            y = Math.random() * alto;
+        } while (
+            x > solRect.left - 120 && x < solRect.right + 120 &&
+            y > solRect.top - 120 && y < solRect.bottom + 120
+        );
+
+        estrella.style.left = x + 'px';
+        estrella.style.top = y + 'px';
+
+        const r = Math.random();
+        if (r > 0.8) estrella.classList.add('estrella--clara');
+        else if (r > 0.6) estrella.classList.add('estrella--azul');
+        else if (r > 0.4) estrella.classList.add('estrella--rosa');
+
+        fragmento.appendChild(estrella);
+    }
+    body.appendChild(fragmento);
+}
+
+crearEstrellas(cantidad);
+</script>
